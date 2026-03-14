@@ -47,23 +47,23 @@ export default function ChannelHeader({ phase }: ChannelHeaderProps) {
       : ['Channels', 'Members', 'Messages'];
 
   return (
-    <div className={`${t.bg} border-b-2 ${t.border} px-5 py-3`}>
-      <div className="flex items-center justify-between mb-2">
-        <h2 className={`text-xl font-pixel ${t.title}`}>{channelName}</h2>
-        <div className="flex items-center gap-3">
-          <div className={`flex items-center px-3 py-1.5 text-sm font-pixel ${t.searchBg}`}>
+    <div className={`${t.bg} border-b-2 ${t.border} px-6 py-4`}>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className={`text-3xl font-pixel ${t.title}`}>{channelName}</h2>
+        <div className="flex items-center gap-4">
+          <div className={`flex items-center px-4 py-2 text-lg font-pixel ${t.searchBg}`}>
             <span className="mr-2">🔍</span>
             <span className={t.searchText}>Search</span>
           </div>
-          <span className={`${t.tab} text-base cursor-pointer font-pixel`}>@</span>
-          <span className={`${t.tab} text-base cursor-pointer font-pixel`}>⋮</span>
+          <span className={`${t.tab} text-xl cursor-pointer font-pixel`}>@</span>
+          <span className={`${t.tab} text-xl cursor-pointer font-pixel`}>⋮</span>
         </div>
       </div>
-      <div className="flex gap-5">
+      <div className="flex gap-6">
         {tabs.map((tab, i) => (
           <span
             key={tab}
-            className={`text-sm font-pixel cursor-pointer transition-colors ${
+            className={`text-lg font-pixel cursor-pointer transition-colors ${
               i === 0 ? t.tab : t.tabMuted
             }`}
           >

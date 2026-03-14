@@ -8,6 +8,7 @@ import ChatMessage from '../components/ChatMessage';
 import ZenInput from '../components/ZenInput';
 import MessageInput from '../components/MessageInput';
 import CelebrationEffects from '../components/CelebrationEffects';
+import FireParticles from '../components/FireParticles';
 
 interface ChatScreenProps {
   phase: GamePhase;
@@ -17,6 +18,7 @@ interface ChatScreenProps {
   onSubmitSolution?: (solution: string) => void;
   onNextChallenge?: () => void;
   countdown?: number;
+  isThumbsUp?: boolean;
 }
 
 export default function ChatScreen({
@@ -27,6 +29,7 @@ export default function ChatScreen({
   onSubmitSolution,
   onNextChallenge,
   countdown,
+  isThumbsUp,
 }: ChatScreenProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const isTrouble = phase === 'trouble';
@@ -64,10 +67,19 @@ export default function ChatScreen({
     >
       {isCelebration && <CelebrationEffects />}
 
+      {/* Persistent fire particles during trouble mode */}
+      {isTrouble && (
+        <FireParticles
+          intensity="low"
+          active={true}
+          className="z-30"
+        />
+      )}
+
       <StatusBar phase={phase} countdown={countdown} />
 
       <div className="flex flex-1 overflow-hidden">
-        <Sidebar phase={phase} />
+        <Sidebar phase={phase} isThumbsUp={isThumbsUp} />
 
         <div className={`flex-1 flex flex-col ${mainBg}`}>
           <ChannelHeader phase={phase} />
@@ -103,31 +115,60 @@ export default function ChatScreen({
 
           {/* Celebration: next challenge button */}
           {isCelebration && onNextChallenge && (
-            <div className="px-5 py-4 bg-celebration-bg border-t-2 border-celebration-border">
-              <div className="flex items-center gap-4">
-                <span className="text-celebration-muted text-lg font-pixel">+</span>
-                <span className="text-celebration-muted text-base font-pixel flex-1">@senpai</span>
+            <div className="px-6 py-5 bg-celebration-bg border-t-2 border-celebration-border">
+              <div className="flex items-center gap-5">
+                <span className="text-celebration-muted text-xl font-pixel">+</span>
+                <span className="text-celebration-muted text-lg font-pixel flex-1">@you</span>
                 <motion.button
                   onClick={onNextChallenge}
-                  className="pixel-btn bg-blue-800 text-blue-200 font-pixel text-base px-5 py-3"
+                  className="pixel-btn bg-blue-800 text-blue-200 font-pixel text-xl px-7 py-4"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97, y: 1 }}
                 >
                   [次のトラブルへ Next Challenge]
                 </motion.button>
-                <span className="text-celebration-muted text-lg">😊</span>
-                <span className="text-celebration-muted text-lg">🎤</span>
+                <span className="text-celebration-muted text-xl">😊</span>
+                <span className="text-celebration-muted text-xl">🎤</span>
               </div>
             </div>
           )}
         </div>
       </div>
 
+      {/* Trouble mode: pulsing fire-edge vignette */}
       {isTrouble && (
-        <div
+        <motion.div
           className="fixed inset-0 pointer-events-none z-30"
+          animate={{
+            opacity: [0.6, 1, 0.6, 0.9, 0.7],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
           style={{
-            background: 'radial-gradient(ellipse at center, transparent 40%, rgba(180,0,0,0.2) 100%)',
+            background: 'radial-gradient(ellipse at center, transparent 35%, rgba(180,0,0,0.25) 70%, rgba(255,50,0,0.15) 100%)',
+          }}
+        />
+      )}
+
+      {/* Trouble mode: bottom fire glow */}
+      {isTrouble && (
+        <motion.div
+          className="fixed bottom-0 left-0 right-0 pointer-events-none z-30"
+          animate={{
+            opacity: [0.4, 0.7, 0.4, 0.6, 0.5],
+          }}
+          transition={{
+            duration: 1.5,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          style={{
+            height: '80px',
+            background: 'linear-gradient(to top, #ff440030 0%, #ff220015 50%, transparent 100%)',
+            filter: 'blur(8px)',
           }}
         />
       )}

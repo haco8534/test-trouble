@@ -51,10 +51,10 @@ export default function ChatMessage({ message, phase }: ChatMessageProps) {
       : 'border-zen-border';
 
   const avatarSprite = getAvatarSprite(message.senderRole, phase);
-  const avatarSize = message.senderRole === 'system' ? 48 : 56;
+  const avatarSize = message.senderRole === 'system' ? 60 : 72;
 
   return (
-    <div className="flex gap-4 px-5 py-4 hover:bg-white/[0.04] transition-colors">
+    <div className="flex gap-5 px-6 py-5 hover:bg-white/[0.04] transition-colors">
       {/* Pixel Sprite Avatar */}
       <SpriteAvatar
         sprite={avatarSprite}
@@ -64,22 +64,22 @@ export default function ChatMessage({ message, phase }: ChatMessageProps) {
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <div className="flex items-baseline gap-2 mb-1">
-          <span className={`font-pixel text-base ${senderColor}`}>
+        <div className="flex items-baseline gap-3 mb-2">
+          <span className={`font-pixel text-xl ${senderColor}`}>
             {message.sender}:
           </span>
         </div>
 
-        <p className={`text-base leading-relaxed font-pixel ${textColor} whitespace-pre-wrap`}>
+        <p className={`text-xl leading-relaxed font-pixel ${textColor} whitespace-pre-wrap`}>
           {message.content}
         </p>
 
         {message.codeBlock && (
-          <div className="mt-3 pixel-panel overflow-hidden border-trouble-border">
-            <div className="bg-black/50 px-4 py-1.5 border-b-2 border-trouble-border">
-              <span className="text-trouble-accent text-xs font-pixel-en">// Solution code</span>
+          <div className="mt-4 pixel-panel overflow-hidden border-trouble-border">
+            <div className="bg-black/50 px-5 py-2 border-b-2 border-trouble-border">
+              <span className="text-trouble-accent text-sm font-pixel-en">// Solution code</span>
             </div>
-            <pre className="bg-black/30 px-4 py-3 text-sm font-pixel text-trouble-text overflow-x-auto leading-relaxed">
+            <pre className="bg-black/30 px-5 py-4 text-lg font-pixel text-trouble-text overflow-x-auto leading-relaxed">
               <code>{message.codeBlock}</code>
             </pre>
           </div>

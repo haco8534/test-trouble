@@ -4,7 +4,7 @@ import type { GamePhase, ChatMessage } from '../types';
 const ZEN_MESSAGES: ChatMessage[] = [
   {
     id: 'z1',
-    sender: '@senpai',
+    sender: '@you',
     senderRole: 'user',
     content: 'React の useEffect のクリーンアップ関数って何？',
     timestamp: '10:00',
@@ -24,7 +24,7 @@ const TROUBLE_MESSAGES: ChatMessage[] = [
     id: 't1',
     sender: '上司(AI-02)',
     senderRole: 'boss',
-    content: '@senpai おい！デモ動かないって！どうなってんだ！早く直せ！',
+    content: '@you おい！デモ動かないって！どうなってんだ！早く直せ！',
     timestamp: '10:05',
   },
   {
@@ -77,17 +77,19 @@ export function useGameState() {
   const [userInput, setUserInput] = useState('');
   const [countdown, setCountdown] = useState(552); // 09:12 in seconds
   const [isGlitching, setIsGlitching] = useState(false);
+  const [isThumbsUp, setIsThumbsUp] = useState(false);
   const [zenResponseIndex, setZenResponseIndex] = useState(0);
 
   const triggerGlitch = useCallback(() => {
+    setIsThumbsUp(false);
     setIsGlitching(true);
     setPhase('glitch');
 
-    // After glitch animation, transition to trouble mode
+    // After fire transition animation, transition to trouble mode
     setTimeout(() => {
       setIsGlitching(false);
       setPhase('trouble');
-    }, 2500);
+    }, 4000);
   }, []);
 
   const handleZenMessage = useCallback(
@@ -97,7 +99,7 @@ export function useGameState() {
       // Add user message
       const userMsg: ChatMessage = {
         id: `u-${Date.now()}`,
-        sender: '@senpai',
+        sender: '@you',
         senderRole: 'user',
         content: message,
         timestamp: '10:01',
@@ -125,17 +127,20 @@ export function useGameState() {
     // Add user's "Got it" message
     const gotItMsg: ChatMessage = {
       id: `u-${Date.now()}`,
-      sender: '@senpai',
+      sender: '@you',
       senderRole: 'user',
       content: '完全に理解した (Got it!)',
       timestamp: '10:02',
     };
     setZenMessages((prev) => [...prev, gotItMsg]);
 
-    // Trigger glitch after a brief moment
+    // Show thumbs up immediately
+    setIsThumbsUp(true);
+
+    // Trigger glitch after thumbs up display
     setTimeout(() => {
       triggerGlitch();
-    }, 600);
+    }, 1200);
   }, [triggerGlitch]);
 
   const handleSubmitSolution = useCallback(
@@ -144,7 +149,7 @@ export function useGameState() {
 
       const userMsg: ChatMessage = {
         id: `u-${Date.now()}`,
-        sender: '@senpai',
+        sender: '@you',
         senderRole: 'user',
         content: solution,
         timestamp: '10:10',
@@ -178,6 +183,7 @@ export function useGameState() {
     countdown,
     setCountdown,
     isGlitching,
+    isThumbsUp,
     handleZenMessage,
     handleGotIt,
     handleSubmitSolution,

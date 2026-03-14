@@ -57,9 +57,9 @@ export default function MessageInput({
   };
 
   return (
-    <div className={`${t.bg} border-t-2 ${t.border} px-5 py-4`}>
-      <div className="flex items-center gap-3">
-        <span className={`text-lg cursor-pointer ${t.muted} font-pixel`}>+</span>
+    <div className={`${t.bg} border-t-2 ${t.border} px-6 py-5`}>
+      <div className="flex items-center gap-4">
+        <span className={`text-xl cursor-pointer ${t.muted} font-pixel`}>+</span>
         <div className="flex-1">
           <input
             type="text"
@@ -67,18 +67,18 @@ export default function MessageInput({
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder || 'メッセージを入力...'}
-            className={`w-full px-4 py-3 pixel-border-inset text-base font-pixel outline-none ${t.inputBg}`}
+            className={`w-full px-5 py-4 pixel-border-inset text-xl font-pixel outline-none ${t.inputBg}`}
           />
         </div>
         {buttonLabel && (
           <button
             onClick={handleSubmit}
-            className={`pixel-btn ${t.btnBg} text-base font-pixel px-5 py-2`}
+            className={`pixel-btn ${t.btnBg} text-xl font-pixel px-7 py-3`}
           >
             {buttonLabel}
           </button>
         )}
-        <span className={`text-lg cursor-pointer ${t.muted}`}>🎤</span>
+        <span className={`text-xl cursor-pointer ${t.muted}`}>🎤</span>
       </div>
     </div>
   );

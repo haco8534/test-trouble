@@ -13,6 +13,7 @@ function App() {
     countdown,
     setCountdown,
     isGlitching,
+    isThumbsUp,
     handleZenMessage,
     handleGotIt,
     handleSubmitSolution,
@@ -59,7 +60,7 @@ function App() {
           initial={phase !== 'zen' ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.5 }}
         >
           <ChatScreen
             phase={phase}
@@ -69,6 +70,7 @@ function App() {
             onSubmitSolution={handleSubmitSolution}
             onNextChallenge={handleNextChallenge}
             countdown={countdown}
+            isThumbsUp={isThumbsUp}
           />
         </motion.div>
       </AnimatePresence>

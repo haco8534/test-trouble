@@ -26,9 +26,9 @@ export default function ZenInput({ onSendMessage, onGotIt }: ZenInputProps) {
   return (
     <div className="bg-zen-bg border-t-2 border-zen-border">
       {/* Text input row */}
-      <div className="px-5 pt-4 pb-2">
-        <div className="flex items-center gap-3">
-          <span className="text-zen-muted text-lg font-pixel cursor-pointer">+</span>
+      <div className="px-6 pt-5 pb-3">
+        <div className="flex items-center gap-4">
+          <span className="text-zen-muted text-xl font-pixel cursor-pointer">+</span>
           <div className="flex-1">
             <input
               type="text"
@@ -36,28 +36,28 @@ export default function ZenInput({ onSendMessage, onGotIt }: ZenInputProps) {
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="質問を入力..."
-              className="w-full px-4 py-3 pixel-border-inset text-base font-pixel outline-none bg-zen-sidebar text-zen-text placeholder:text-zen-muted"
+              className="w-full px-5 py-4 pixel-border-inset text-xl font-pixel outline-none bg-zen-sidebar text-zen-text placeholder:text-zen-muted"
             />
           </div>
           <button
             onClick={handleSubmit}
-            className="pixel-btn bg-zen-accent text-white text-base font-pixel px-4 py-2"
+            className="pixel-btn bg-zen-accent text-white text-xl font-pixel px-6 py-3"
           >
             送信
           </button>
-          <span className="text-zen-muted text-lg cursor-pointer">😊</span>
-          <span className="text-zen-muted text-lg cursor-pointer">🎤</span>
+          <span className="text-zen-muted text-xl cursor-pointer">😊</span>
+          <span className="text-zen-muted text-xl cursor-pointer">🎤</span>
         </div>
       </div>
 
       {/* Got it button row */}
-      <div className="px-5 pb-4 pt-1">
-        <div className="flex items-center gap-3">
-          <div className="w-6" /> {/* spacer to align with + icon above */}
-          <span className="text-zen-muted text-sm font-pixel">@senpai</span>
+      <div className="px-6 pb-5 pt-2">
+        <div className="flex items-center gap-4">
+          <div className="w-7" /> {/* spacer to align with + icon above */}
+          <span className="text-zen-muted text-lg font-pixel">@you</span>
           <motion.button
             onClick={onGotIt}
-            className="pixel-btn bg-emerald-800 text-emerald-200 font-pixel text-base px-5 py-3"
+            className="pixel-btn bg-emerald-800 text-emerald-200 font-pixel text-xl px-7 py-4"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97, y: 1 }}
           >

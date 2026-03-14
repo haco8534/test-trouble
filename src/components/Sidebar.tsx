@@ -1,11 +1,13 @@
 import type { GamePhase } from '../types';
 import SpriteAvatar from './SpriteAvatar';
+import UndertaleCharacter from './UndertaleCharacter';
 
 interface SidebarProps {
   phase: GamePhase;
+  isThumbsUp?: boolean;
 }
 
-export default function Sidebar({ phase }: SidebarProps) {
+export default function Sidebar({ phase, isThumbsUp }: SidebarProps) {
   const isZen = phase === 'zen' || phase === 'glitch';
   const isTrouble = phase === 'trouble';
 
@@ -50,16 +52,16 @@ export default function Sidebar({ phase }: SidebarProps) {
       ];
 
   return (
-    <div className={`w-60 flex-shrink-0 ${t.bg} border-r-2 ${t.border} flex flex-col select-none`}>
+    <div className={`w-72 flex-shrink-0 ${t.bg} border-r-2 ${t.border} flex flex-col select-none overflow-hidden`}>
       {/* Logo / Title */}
-      <div className={`px-4 py-4 border-b-2 ${t.border}`}>
-        <div className="flex items-center gap-3">
-          <SpriteAvatar sprite="icon_teacher_ai" size={42} className={t.border} />
+      <div className={`px-5 py-5 border-b-2 ${t.border}`}>
+        <div className="flex items-center gap-4">
+          <SpriteAvatar sprite="icon_teacher_ai" size={52} className={t.border} />
           <div>
-            <h1 className={`font-pixel-en text-xs ${t.title} leading-relaxed`}>
+            <h1 className={`font-pixel-en text-sm ${t.title} leading-relaxed`}>
               Hello,
             </h1>
-            <h1 className={`font-pixel-en text-xs ${t.title} leading-relaxed`}>
+            <h1 className={`font-pixel-en text-sm ${t.title} leading-relaxed`}>
               Trouble.
             </h1>
           </div>
@@ -67,23 +69,23 @@ export default function Sidebar({ phase }: SidebarProps) {
       </div>
 
       {/* Channels */}
-      <div className="px-3 py-4">
-        <p className={`text-xs font-pixel uppercase tracking-wider px-2 mb-3 ${t.muted}`}>
+      <div className="px-4 py-5">
+        <p className={`text-sm font-pixel uppercase tracking-wider px-3 mb-4 ${t.muted}`}>
           Channels
         </p>
         {channels.map((ch) => (
           <div
             key={ch.name}
-            className={`flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors ${
+            className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors ${
               ch.active ? t.channelActive : t.hover
             }`}
           >
-            <span className={`${t.channel} text-base font-pixel`}># {ch.name}</span>
+            <span className={`${t.channel} text-xl font-pixel`}># {ch.name}</span>
             {ch.tag === 'HOT' && (
               <img
                 src="/sprites/badge_hot.png"
                 alt="HOT"
-                className="h-5"
+                className="h-6"
                 style={{ imageRendering: 'pixelated' }}
               />
             )}
@@ -92,41 +94,41 @@ export default function Sidebar({ phase }: SidebarProps) {
       </div>
 
       {/* Divider */}
-      <div className={`mx-4 pixel-divider ${t.muted}`} />
+      <div className={`mx-5 pixel-divider ${t.muted}`} />
 
       {/* Members */}
-      <div className="px-3 py-4">
-        <div className="flex items-center justify-between px-2 mb-3">
-          <p className={`text-xs font-pixel uppercase tracking-wider ${t.muted}`}>
+      <div className="px-4 py-5">
+        <div className="flex items-center justify-between px-3 mb-4">
+          <p className={`text-sm font-pixel uppercase tracking-wider ${t.muted}`}>
             Members
           </p>
-          <span className={`text-lg ${t.muted} cursor-pointer`}>+</span>
+          <span className={`text-xl ${t.muted} cursor-pointer`}>+</span>
         </div>
 
-        <div className="space-y-3 px-1">
+        <div className="space-y-4 px-2">
           {/* Senpai */}
-          <div className="flex items-center gap-3">
-            <SpriteAvatar sprite="senpai_smile" size={36} className={t.border} />
-            <span className={`${t.channel} text-sm font-pixel`}>@senpai</span>
+          <div className="flex items-center gap-4">
+            <SpriteAvatar sprite="senpai_smile" size={48} className={t.border} />
+            <span className={`${t.channel} text-lg font-pixel`}>@you</span>
           </div>
 
           {/* Phase-specific members */}
           {isZen && (
-            <div className="flex items-center gap-3">
-              <SpriteAvatar sprite="teacher_ai" size={36} className={t.border} />
-              <span className={`${t.channel} text-sm font-pixel`}>TeacherAI</span>
+            <div className="flex items-center gap-4">
+              <SpriteAvatar sprite="teacher_ai" size={48} className={t.border} />
+              <span className={`${t.channel} text-lg font-pixel`}>TeacherAI</span>
             </div>
           )}
 
           {(isTrouble || (!isZen && !isTrouble)) && (
             <>
-              <div className="flex items-center gap-3">
-                <SpriteAvatar sprite="junior_panic" size={36} className={t.border} />
-                <span className={`${t.channel} text-sm font-pixel`}>後輩 (AI-01)</span>
+              <div className="flex items-center gap-4">
+                <SpriteAvatar sprite="junior_panic" size={48} className={t.border} />
+                <span className={`${t.channel} text-lg font-pixel`}>後輩 (AI-01)</span>
               </div>
-              <div className="flex items-center gap-3">
-                <SpriteAvatar sprite="boss" size={36} className={t.border} />
-                <span className={`${t.channel} text-sm font-pixel`}>上司 (AI-02)</span>
+              <div className="flex items-center gap-4">
+                <SpriteAvatar sprite="boss" size={48} className={t.border} />
+                <span className={`${t.channel} text-lg font-pixel`}>上司 (AI-02)</span>
               </div>
             </>
           )}
@@ -134,6 +136,11 @@ export default function Sidebar({ phase }: SidebarProps) {
       </div>
 
       <div className="flex-1" />
+
+      {/* Undertale-style decomposed character at bottom */}
+      <div className={`relative z-50 flex items-center justify-center border-t-2 ${t.border} flex-shrink-0`} style={{ height: '220px', overflow: 'visible' }}>
+        <UndertaleCharacter phase={phase} isThumbsUp={isThumbsUp} />
+      </div>
     </div>
   );
 }
