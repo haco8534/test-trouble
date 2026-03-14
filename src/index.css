@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DotGothic16', monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  image-rendering: pixelated;
+}
+
+* {
+  /* Pixel-perfect rendering */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #2a3c64;
+  overflow: hidden;
+  font-family: 'DotGothic16', monospace;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===== Pixel Art Utilities ===== */
+
+/* Pixel border - outset (raised) */
+.pixel-border {
+  border: 2px solid;
+  border-color: rgba(255,255,255,0.2) rgba(0,0,0,0.4) rgba(0,0,0,0.4) rgba(255,255,255,0.2);
+}
+
+/* Pixel border - inset (sunken) */
+.pixel-border-inset {
+  border: 2px solid;
+  border-color: rgba(0,0,0,0.4) rgba(255,255,255,0.2) rgba(255,255,255,0.2) rgba(0,0,0,0.4);
+}
+
+/* Pixel divider line */
+.pixel-divider {
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    currentColor 0px,
+    currentColor 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.3;
+}
+
+/* ===== CRT / Retro Screen Effects ===== */
+
+/* Subtle scanlines overlay */
+.crt-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0, 0, 0, 0.08) 1px,
+    rgba(0, 0, 0, 0.08) 2px
+  );
+  z-index: 100;
+}
+
+/* Subtle CRT curvature vignette */
+.crt-vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  z-index: 99;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Glitch Keyframes ===== */
+@keyframes scanline {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes text-glitch {
+  0%, 100% { text-shadow: none; }
+  20% { text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; }
+  40% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; }
+  60% { text-shadow: -1px 0 #ff0000, 1px 0 #00ffff; }
+  80% { text-shadow: 1px 0 #ff0000, -1px 0 #00ffff; }
+}
+
+/* ===== Pixel Button Base ===== */
+@layer components {
+  .pixel-btn {
+    @apply font-pixel text-sm px-4 py-2 cursor-pointer select-none;
+    border: 3px solid;
+    border-color: rgba(255,255,255,0.3) rgba(0,0,0,0.5) rgba(0,0,0,0.5) rgba(255,255,255,0.3);
+    box-shadow: 1px 1px 0px 0px rgba(0,0,0,0.8);
+    transition: all 0.05s;
+  }
+  .pixel-btn:active {
+    border-color: rgba(0,0,0,0.5) rgba(255,255,255,0.3) rgba(255,255,255,0.3) rgba(0,0,0,0.5);
+    box-shadow: none;
+    transform: translate(1px, 1px);
+  }
+  .pixel-btn:hover {
+    filter: brightness(1.15);
+  }
+
+  /* Pixel card/panel */
+  .pixel-panel {
+    border: 2px solid;
+    border-color: rgba(255,255,255,0.15) rgba(0,0,0,0.3) rgba(0,0,0,0.3) rgba(255,255,255,0.15);
+  }
+}
